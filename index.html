@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavsar Krupal - Portfolio</title>
+    <!-- Use Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+         * This is a fresh new design for the portfolio website.
+         * It features a dark, futuristic theme with glowing hover effects
+         * on cards and buttons.
+         */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        /* Color Variables */
+        :root {
+            --dark-bg: #0d1117;
+            --card-bg: #161b22;
+            --accent-blue: #00f0ff;
+            --accent-purple: #8258dc;
+            --text-color: #c9d1d9;
+            --border-color: #30363d;
+        }
+
+        /* Smooth scroll for navigation links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* General Body Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar Styling */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-blue);
+            transition: color 0.3s ease;
+        }
+
+        /* Glassmorphism card effect with advanced hover design */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* The glowing border effect on hover */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent,
+                                rgba(0, 240, 255, 0.6),
+                                transparent,
+                                rgba(0, 240, 255, 0.6));
+            z-index: -1;
+            transform-origin: center;
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* The actual glowing effect on the card itself */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            z-index: -1;
+        }
+
+        /* The glow effect on hover */
+        .card:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(130, 88, 220, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Keyframe animation for the glowing border */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Section Separator */
+        .section-separator {
+            content: '';
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            margin: 0 auto 2rem auto;
+        }
+
+        /* Button Styling with hover effect */
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            color: var(--dark-bg);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Outline button style */
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-blue);
+            color: var(--dark-bg);
+            transform: scale(1.05);
+        }
+
+        /* Skill Bar Styling */
+        .skill-bar {
+            background-color: var(--border-color);
+            height: 10px;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transition: width 1s ease-in-out;
+            border-radius: 9999px;
+        }
+
+        /* New hero section specific styles */
+        .hero-glow-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 4rem;
+            transition: transform 0.3s ease-in-out; /* Added for smooth hover effect */
+        }
+        
+        /* Enhanced pulsating glow effect */
+        .hero-glow-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.6; /* Increased initial opacity */
+            filter: blur(40px);
+            animation: pulsate 2.5s infinite alternate; /* Adjusted animation speed */
+        }
+
+        /* Added a more pronounced hover effect on the container */
+        .hero-glow-container:hover {
+            transform: scale(1.05); /* Slightly enlarge the container on hover */
+        }
+
+        .hero-glow-container img {
+            position: relative;
+            z-index: 10;
+            border-radius: 50%;
+            border: 4px solid var(--accent-blue);
+            object-fit: cover;
+            /* Added transition for smooth hover effects on the image itself */
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* New glow effect for the image on hover */
+        .hero-glow-container:hover img {
+            border-color: var(--accent-purple); /* Change border color on hover */
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.8), 0 0 60px rgba(130, 88, 220, 0.5); /* Intense box-shadow glow */
+        }
+
+
+        @keyframes pulsate {
+            from {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            to {
+                transform: scale(1.05);
+                opacity: 0.7;
+            }
+        }
+
+        /* New running text animation */
+        .running-text {
+            animation: run 20s linear infinite;
+        }
+
+        @keyframes run {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Updated social media icon hover effect */
+        .social-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.8);
+            background-color: var(--accent-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900">
+
+    <!-- Navigation Bar -->
+    <nav class="navbar fixed top-0 w-full z-50 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo/Name -->
+            <a href="#" class="text-2xl font-bold gradient-text">Krupal</a>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-accent-blue focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 text-center">
+            <a href="#about" class="block py-2 hover:bg-gray-700 transition-colors rounded-lg">About</a>
+            <a href="#projects" class="block py-2 hover:bg-gray-700 transition-colors rounded-lg">Projects</a>
+            <a href="#skills" class="block py-2 hover:bg-gray-700 transition-colors rounded-lg">Skills</a>
+            <a href="#education" class="block py-2 hover:bg-gray-700 transition-colors rounded-lg">Education</a>
+            <a href="#contact" class="block py-2 hover:bg-gray-700 transition-colors rounded-lg">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 md:py-16 pt-24">
+
+        <!-- Hero Section -->
+        <header id="hero"
+            class="flex flex-col md:flex-row items-center justify-center min-h-screen text-center md:text-left">
+            <!-- Profile Image and Glow -->
+            <div class="hero-glow-container mb-8 md:mb-0">
+                <!-- Using a placeholder image for demonstration -->
+                <img src="Profile.jpg" alt="Profile Picture"
+                    class="w-full h-full object-cover">
+            </div>
+
+            <!-- Hero Text and Buttons -->
+            <div class="max-w-xl">
+                <p class="text-xl text-text-color mb-2">Hello, I'm</p>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-2">
+                    <span class="gradient-text">BHAVSAR KRUPAL</span>
+                </h1>
+                <!-- Subtitle with dynamic typing effect -->
+                <p class="text-xl md:text-2xl text-gray-400 mb-4">
+                    And I'm a <span id="typing-text" class="gradient-text font-semibold cursor"></span>
+                </p>
+
+                <!-- Social Media Icons -->
+                <div class="flex items-center space-x-4 mb-8">
+                    <!-- Added 'social-icon' class for the new hover effect -->
+                    <a href="https://www.facebook.com/share/16HBmf21UM/" class="social-icon p-3 bg-gray-700 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="text-white">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/Krupalb169?t=1tAojCNblUiPS2wFRLDZKA&s=09" class="social-icon p-3 bg-gray-700 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="text-white">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c1.7 1.2 3.81 2 6 2a16.4 16.4 0 0 0 11-4v-1a10.2 10.2 0 0 0 3-3z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon p-3 bg-gray-700 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="text-white">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37a4 4 0 1 1-3.2-3.2"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/krupal-bhavsar-a31615285/" class="social-icon p-3 bg-gray-700 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="text-white">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <a href="#projects" class="btn-primary">View Project</a>
+                    <a href="#contact" class="btn-outline">Contact Me</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section id="about" class="mb-12 md:mb-24">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">
+                <span class="gradient-text">About Me</span>
+            </h2>
+            <div class="section-separator"></div>
+            <div class="card p-8">
+                <p class="max-w-2xl mx-auto text-lg text-center">
+                    I am a dedicated MCA student with a strong passion for technology and software development. My
+                    academic journey has equipped me with a solid foundation in programming languages, database
+                    management, and web development.
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mb-12 md:mb-24">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">
+                <span class="gradient-text">My Projects</span>
+            </h2>
+            <div class="section-separator"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="card p-6">
+                    <img src="medical.png" alt="Medical Shop Project"
+                        class="w-full rounded-lg mb-4">
+                    <h3 class="text-2xl font-semibold mb-2">Medical Shop</h3>
+                    <p class="text-text-color mb-4">
+                        This is an Online Medical Shop. In it, all medicines are easily available at minimum costs, with
+                        door-to-door delivery.
+                    </p>
+                    <p class="text-sm font-semibold text-accent-blue">
+                        Front-End: HTML, CSS, JAVASCRIPT
+                    </p>
+                    <p class="text-sm font-semibold text-accent-blue">
+                        Back-End: PHP, MYSQL
+                    </p>
+                </div>
+                <!-- Project 2 -->
+                <div class="card p-6">
+                    <img src="quickgo.png" alt="Quick GO Project"
+                        class="w-full rounded-lg mb-4">
+                    <h3 class="text-2xl font-semibold mb-2">Quick GO</h3>
+                    <p class="text-text-color mb-4">
+                        This is a cab booking system that provides many features to customers. During rush hours, it
+                        provides easily accessible and low-cost cabs.
+                    </p>
+                    <p class="text-sm font-semibold text-accent-blue">
+                        Front-End: HTML, CSS, JAVASCRIPT
+                    </p>
+                    <p class="text-sm font-semibold text-accent-blue">
+                        Back-End: PHP, MYSQL
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="mb-12 md:mb-24">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">
+                <span class="gradient-text">Skills</span>
+            </h2>
+            <div class="section-separator"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Skill 1 -->
+                <div class="card p-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">HTML/CSS</p>
+                            <span class="text-sm">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="card p-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">JavaScript</p>
+                            <span class="text-sm">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="card p-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">PHP</p>
+                            <span class="text-sm">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Skill 4 -->
+                <div class="card p-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">MySQL</p>
+                            <span class="text-sm">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Skill 5 -->
+                <div class="card p-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">C/C++</p>
+                            <span class="text-sm">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Skill 6 -->
+                <div class="card p-6">
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">Java</p>
+                            <span class="text-sm">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="mb-12 md:mb-24">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">
+                <span class="gradient-text">Education</span>
+            </h2>
+            <div class="section-separator"></div>
+            <div class="space-y-6">
+                <!-- Education 1 -->
+                <div class="card p-6">
+                    <p class="text-xl md:text-2xl font-semibold">Master of Computer Application</p>
+                    <p class="text-lg text-text-color">Sal Institute of Technology and Engineering Research</p>
+                    <p class="text-sm text-gray-500">2024 - 2026 (Currently Pursuing)</p>
+                </div>
+                <!-- Education 2 -->
+                <div class="card p-6">
+                    <p class="text-xl md:text-2xl font-semibold">Bachelor of Computer Application</p>
+                    <p class="text-lg text-text-color">Bholabhai Patel College of Computer Studies</p>
+                    <p class="text-sm text-gray-500">2021 - 2024 | CGPA: 7.31/10</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mb-12 md:mb-24">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">
+                <span class="gradient-text">Contact Me</span>
+            </h2>
+            <div class="section-separator"></div>
+            <div class="card max-w-2xl mx-auto p-8 text-center">
+                <p class="text-xl mb-4">I'd love to connect with you!</p>
+                <p class="text-lg text-text-color mb-6">
+                    Feel free to reach out via email or phone.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center md:space-x-8 space-y-4 md:space-y-0">
+                    <a href="mailto:krupalbhavasar2000@gmail.com"
+                        class="text-accent-blue hover:text-accent-purple transition duration-300 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>krupalbhavasar2000@gmail.com</span>
+                    </a>
+                    <a href="tel:9265948427"
+                        class="text-accent-blue hover:text-accent-purple transition duration-300 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>9265948427</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-12">
+            <p>&copy; 2024 Bhavsar Krupal. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // JavaScript for the dynamic typing effect
+        const typingTextElement = document.getElementById('typing-text');
+        
+        // Array of taglines to cycle through
+        const taglines = ["Web Developer", "Software Engineer", "Problem Solver"];
+        let taglineIndex = 0;
+        let charIndex = 0;
+        
+        // Function to type a single tagline
+        function type() {
+            if (taglineIndex < taglines.length) {
+                const currentTagline = taglines[taglineIndex];
+                if (charIndex < currentTagline.length) {
+                    typingTextElement.textContent += currentTagline.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 100); // Adjust typing speed here
+                } else {
+                    // Once a tagline is typed, wait before deleting
+                    setTimeout(erase, 1500); 
+                }
+            }
+        }
+
+        // Function to erase the current tagline
+        function erase() {
+            const currentTagline = taglines[taglineIndex];
+            if (charIndex > 0) {
+                typingTextElement.textContent = currentTagline.substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, 50); // Adjust erasing speed here
+            } else {
+                // Once a tagline is erased, move to the next one
+                taglineIndex = (taglineIndex + 1) % taglines.length;
+                setTimeout(type, 500); // Wait before typing the next one
+            }
+        }
+
+        // Start the effect when the page loads
+        window.onload = function() {
+            type();
+        };
+
+    </script>
+
+</body>
+
+</html>
